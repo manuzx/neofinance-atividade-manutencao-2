@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Corporativo - Legado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Helvetica', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 20px 40px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0055a5, #003366);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .hero h1 { margin: 0 0 10px 0; font-size: 2.5rem; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; }
+
+        .content {
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* =========================================
+           ÁREA DO TICKET #105 - RODAPÉ (FOOTER)
+           O código abaixo está depreciado e precisa
+           de evolução visual.
+           ========================================= */
+        
+        /* ESTILO ANTIGO (Precisa ser modernizado) */
+        .site-footer {
+            background-color: #cccccc;
+            color: #333333;
+            padding: 40px 20px;
+            border-top: 4px solid #999;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #003366;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: #003366;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="font-weight: bold; font-size: 1.2rem; color: #333;">Sistema Interno v4.2</div>
+        <nav>
+            <span style="color: #666;">Bem-vindo, Admin</span>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Dashboard Financeiro</h1>
+        <p>Gerencie seus ativos com segurança e tradição.</p>
+    </section>
+
+    <div class="content">
+        <h2 style="color: #444;">Status do Sistema</h2>
+        <div class="card-grid">
+            <div class="card">
+                <h3><i class="fas fa-server"></i> Servidor 01</h3>
+                <p>Status: <span style="color: green; font-weight: bold;">Online</span></p>
+                <p>Uptime: 45 dias</p>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-database"></i> Banco de Dados</h3>
+                <p>Transações/seg: 1.204</p>
+                <p>Latência: 12ms</p>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-users"></i> Usuários Ativos</h3>
+                <p>Logados: 842</p>
+                <p>Sessões móveis: 65%</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 
+      === TICKET #105: MANUTENÇÃO EVOLUTIVA AQUI ===
+      SOLICITAÇÃO DO MARKETING:
+      1. Alterar o ícone para um foguete (fa-rocket) pois agora somos uma Fintech.
+      2. Mudar o nome da empresa para "NeoFinance".
+      3. Alterar o fundo do footer para PRETO (#111) e texto para VERDE (#00ff41).
+    -->
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            
+            <!-- LOGO ANTIGO (Substituir) -->
+            <div class="footer-logo">
+                <i class="fas fa-building"></i> <!-- Ícone de prédio (Velho) -->
+                <span>Banco Tradicional</span>
+            </div>
+
+            <div class="footer-links">
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Termos de Uso</a>
+                <a href="#">Suporte</a>
+            </div>
+
+            <p style="font-size: 0.9rem; margin-top: 10px;">
+                &copy; 2010 Banco Tradicional S.A. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

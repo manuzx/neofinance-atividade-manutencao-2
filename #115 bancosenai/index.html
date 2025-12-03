@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senai Admin - Erro de Layout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* =========================================
+           CSS DO DASHBOARD
+           ========================================= */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: #1a1a1a;
+            color: #00FF41; /* Verde Matrix */
+            padding: 15px 30px;
+            border-bottom: 2px solid #00FF41;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* --- [ZONA DE ERRO IDENTIFICADA] ---
+           TICKET #115: O layout deveria ser lado a lado (Sidebar | Conteúdo).
+           Atualmente, eles estão empilhados (um embaixo do outro).
+        */
+        .dashboard-container {
+            height: 100%;
+        }
+
+        /* Barra Lateral */
+        .sidebar {
+            background-color: #fff;
+            width: 250px; /* Largura fixa */
+            border-right: 1px solid #ddd;
+            padding: 20px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            padding: 15px 10px;
+            border-bottom: 1px solid #eee;
+            color: #333;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .sidebar li:hover {
+            background-color: #e0ffd4;
+            padding-left: 15px;
+        }
+
+        .sidebar i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+            color: #009925;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1; /* Ocupa o restante do espaço (só funciona se o pai for flex) */
+            padding: 40px;
+            background-color: #f0f2f5;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+
+        h2 { margin-top: 0; color: #333; }
+        
+        .alert-box {
+            background-color: #ffcccc;
+            color: #cc0000;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border: 1px solid #ff9999;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="font-weight: bold; font-size: 1.2rem;">
+            <i class="fas fa-rocket"></i> NeoFinance Admin
+        </div>
+        <div>
+            <i class="fas fa-user-circle"></i> Suporte Téc.
+        </div>
+    </header>
+
+    <!-- CONTAINER PRINCIPAL (Onde o erro reside) -->
+    <div class="dashboard-container">
+        
+        <!-- ELEMENTO 1: Deveria estar na Esquerda -->
+        <aside class="sidebar">
+            <ul>
+                <li style="font-weight: bold; color: #000;">MENU PRINCIPAL</li>
+                <li><i class="fas fa-chart-line"></i> Dashboard</li>
+                <li><i class="fas fa-users"></i> Clientes</li>
+                <li><i class="fas fa-exchange-alt"></i> Transações</li>
+                <li><i class="fas fa-cog"></i> Configurações</li>
+            </ul>
+        </aside>
+
+        <!-- ELEMENTO 2: Deveria estar na Direita -->
+        <main class="main-content">
+            <div class="alert-box">
+                <strong><i class="fas fa-exclamation-triangle"></i> ATENÇÃO (TICKET #115):</strong> 
+                O layout está quebrado! A barra lateral (menu) deveria estar à esquerda deste texto, 
+                mas está acima dele. Conserte o CSS do <code>.dashboard-container</code>.
+            </div>
+
+            <div class="card">
+                <h2>Visão Geral</h2>
+                <p>Este painel permite a visualização em tempo real das operações financeiras.</p>
+                <div style="margin-top: 20px; height: 100px; background: #eee; display: flex; align-items: center; justify-content: center; color: #888;">
+                    [Gráfico de Rendimentos]
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+</body>
+</html>
